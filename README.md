@@ -1,6 +1,6 @@
 # Reverse Design Alchemy
 
-[Bahasa Indonesia](README.md) · **English**
+[Bahasa Indonesia](README-IND.md) · **English**
 
 A skill for AI agents: build web interfaces from a **design reference** (screenshot/image) or from a **text brief**.
 
