@@ -1,0 +1,9 @@
+# Wajib
+Pillow
+numpy
+scipy
+playwright
+
+# Opsional, hapus tanda # kalau perlu
+# rembg[cpu]   # hapus latar foto yang rumit (model sekitar 170 MB)
+# cairosvg     # pratinjau SVG
