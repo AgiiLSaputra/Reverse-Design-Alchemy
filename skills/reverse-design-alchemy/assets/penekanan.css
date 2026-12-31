@@ -1,0 +1,126 @@
+/* Penekanan kata: <span data-tekan="gaya">kata</span>. TIDAK ADA gaya bawaan; pilih menurut references/penekanan.md.
+   Salin file ini ke proyek. Warna dari token:
+     --tekan        warna bidang atau garis (cadangan: --aksen)
+     --tekan-teks   warna huruf di atas bidang (wajib kontras)
+   Opsional: --tekan-tebal, --tekan-sudut, --tekan-arah, --tekan-putar, --tekan-garis, --tekan-bayangan,
+             --tekan-gradasi, --font-aksen.
+   Gaya tangan-* digambar penekanan.js. */
+
+/* ---- bidang di belakang kata ---- */
+[data-tekan="blok"], [data-tekan="jajargenjang"], [data-tekan="pil"], [data-tekan="stabilo"],
+[data-tekan="sudut"], [data-tekan="garis"], [data-tekan="gelombang"], [data-tekan="warna"],
+[data-tekan="huruf"], [data-tekan="kontur"] {
+  --tekan-terpasang: 1;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+[data-tekan="blok"] {
+  background-color: var(--tekan, var(--aksen));
+  color: var(--tekan-teks, inherit);
+  border-radius: var(--tekan-sudut, 0);
+  padding: 0 0.18em;
+}
+
+/* --tekan-arah: 104deg condong "/", 76deg condong "\" */
+[data-tekan="jajargenjang"] {
+  background-image: linear-gradient(var(--tekan-arah, 104deg), transparent 0.32em,
+    var(--tekan, var(--aksen)) 0.33em calc(100% - 0.33em), transparent calc(100% - 0.32em));
+  color: var(--tekan-teks, inherit);
+  padding: 0 0.45em;
+}
+
+[data-tekan="pil"] {
+  background-color: var(--tekan, var(--aksen));
+  color: var(--tekan-teks, inherit);
+  border-radius: 999px;
+  padding: 0 0.4em;
+}
+
+[data-tekan="stiker"] {
+  --tekan-terpasang: 1;
+  display: inline-block;
+  line-height: 1.1;
+  padding: 0.04em 0.22em;
+  background-color: var(--tekan, var(--aksen));
+  color: var(--tekan-teks, inherit);
+  border: var(--tekan-tebal, 0.05em) solid var(--tekan-garis, currentColor);
+  border-radius: var(--tekan-sudut, 0);
+  box-shadow: var(--tekan-bayangan, none);
+  transform: rotate(var(--tekan-putar, -2deg));
+}
+
+/* sapuan kuas */
+[data-tekan="sapuan"] {
+  --tekan-terpasang: 1;
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  padding: 0 0.2em;
+  color: var(--tekan-teks, inherit);
+}
+[data-tekan="sapuan"]::before {
+  content: "";
+  position: absolute;
+  inset: 0.08em -0.14em 0.02em;
+  z-index: -1;
+  background: var(--tekan, var(--aksen));
+  --kuas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M4 14C30 6 60 10 92 7s68-4 104 2l-6 8 9 4-7 9 5 9-10 3 7 8c-34 5-64 2-96 5S34 53 8 57l4-9-10-4 8-10-9-7 10-5z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--kuas) center / 100% 100% no-repeat;
+  mask: var(--kuas) center / 100% 100% no-repeat;
+}
+
+/* stabilo rata: hanya separuh bawah huruf */
+[data-tekan="stabilo"] {
+  background-image: linear-gradient(transparent 56%, var(--tekan, var(--aksen)) 56% 90%, transparent 90%);
+  color: var(--tekan-teks, inherit);
+  padding: 0 0.08em;
+}
+
+/* siku di dua pojok berseberangan */
+[data-tekan="sudut"] {
+  --g: linear-gradient(var(--tekan, var(--aksen)) 0 0);
+  --t: var(--tekan-tebal, 0.07em);
+  background:
+    var(--g) 0 0 / 0.4em var(--t), var(--g) 0 0 / var(--t) 0.4em,
+    var(--g) 100% 100% / 0.4em var(--t), var(--g) 100% 100% / var(--t) 0.4em;
+  background-repeat: no-repeat;
+  padding: 0.04em 0.2em;
+}
+
+/* ---- garis ---- */
+[data-tekan="garis"], [data-tekan="gelombang"] {
+  text-decoration-line: underline;
+  text-decoration-color: var(--tekan, var(--aksen));
+  text-decoration-thickness: var(--tekan-tebal, 0.1em);
+  text-underline-offset: 0.14em;
+}
+[data-tekan="gelombang"] {
+  text-decoration-style: wavy;
+  text-decoration-thickness: var(--tekan-tebal, 0.06em);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.2em;
+}
+
+/* ---- hurufnya sendiri yang berubah ---- */
+[data-tekan="warna"] { color: var(--tekan, var(--aksen)); }
+
+[data-tekan="huruf"] {
+  font-family: var(--font-aksen);
+  font-style: var(--tekan-gaya, italic);
+  font-synthesis: none;
+  color: var(--tekan-teks, inherit);
+}
+
+[data-tekan="kontur"] {
+  color: transparent;
+  -webkit-text-stroke: var(--tekan-tebal, 0.025em) var(--tekan, var(--aksen));
+}
+
+[data-tekan="gradasi"] {
+  --tekan-terpasang: 1;
+  background-image: var(--tekan-gradasi, linear-gradient(var(--tekan, var(--aksen)) 0 0));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
