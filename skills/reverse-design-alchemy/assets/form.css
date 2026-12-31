@@ -1,0 +1,49 @@
+/* Kerangka form yang rapi dan mudah dipakai. RUPANYA diisi dari tema: tulis variabel ini dari token.json.
+   Panduan: references/form.md */
+[data-form] { --f-aksen: currentColor; --f-kontras: #fff; --f-latar: transparent; --f-garis: currentColor; --f-tebal: 1px;
+  --f-sudut: 0px; --f-bayang: none; --f-galat: #b3261e; font-family: inherit; color: inherit; }
+[data-form] *, [data-form] *::before, [data-form] *::after { box-sizing: border-box; }
+.f-baris, [data-form] fieldset { display: grid; gap: 8px; margin: 0 0 20px; padding: 0; border: 0; min-width: 0; }
+.f-baris > label, [data-form] legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+[data-form] :is(input:not([type=radio], [type=checkbox], [type=range], [type=submit]), select, textarea) {
+  -webkit-appearance: none; appearance: none; width: 100%; min-height: 50px; padding: 12px 16px; font: inherit; font-size: max(16px, 1em);
+  color: inherit; background-color: var(--f-latar); border: var(--f-tebal) solid var(--f-garis); border-radius: var(--f-sudut);
+  box-shadow: var(--f-bayang); transition: border-color .2s, box-shadow .2s, background-color .2s; }
+[data-form] textarea { min-height: 120px; resize: vertical; }
+[data-form] select { padding-right: 46px; background-repeat: no-repeat; background-size: 7px 7px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 24px center, right 17px center; }
+[data-form] option { color: #111; background: #fff; }
+[data-form] :is(input, select, textarea, button):focus-visible, .f-pilihan input:focus-visible + span {
+  outline: 3px solid var(--f-aksen); outline-offset: 3px; }
+[data-form] [aria-invalid="true"] { border-color: var(--f-galat); }
+.f-galat { color: var(--f-galat); font-size: .875em; margin: 0; }
+.f-galat::before { content: "! "; font-weight: 800; }
+
+/* pilihan sebagai keping, bukan bulatan bawaan */
+.f-pilihan { display: flex; flex-wrap: wrap; gap: 10px; }
+.f-pilihan label { position: relative; cursor: pointer; }
+.f-pilihan input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.f-pilihan span { display: flex; align-items: center; min-height: 46px; padding: 10px 18px; pointer-events: none;
+  background: var(--f-latar); border: var(--f-tebal) solid var(--f-garis); border-radius: var(--f-sudut); }
+.f-pilihan input:checked + span { background: var(--f-aksen); border-color: var(--f-aksen); color: var(--f-kontras); }
+
+/* gaya isian: pilih yang paling dekat dengan referensi */
+[data-form="garis"] :is(input:not([type=radio], [type=checkbox], [type=submit]), select, textarea) {
+  border-width: 0 0 var(--f-tebal); border-radius: 0; padding-left: 0; background-color: transparent; }
+[data-form="pil"] { --f-sudut: 999px; }
+[data-form="pil"] :is(input:not([type=radio], [type=checkbox]), select) { padding-left: 24px; }
+[data-form="pil"] textarea { border-radius: 24px; }
+[data-form="tebal"] { --f-tebal: 3px; --f-bayang: 4px 4px 0 var(--f-garis); }
+[data-form="kaca"] { --f-latar: rgba(255, 255, 255, .08); --f-garis: rgba(255, 255, 255, .28); }
+[data-form="kaca"] :is(input, select, textarea) { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+[data-form="bidang"] { --f-tebal: 2px; --f-garis: transparent; --f-latar: rgba(127, 127, 127, .14); }
+
+/* susunan */
+.f-belah { display: grid; gap: 40px; align-items: center; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.f-belah > * { min-width: 0; }
+[data-aset] { max-width: 100%; height: auto; }
+.f-kalimat { font-size: 1.5em; line-height: 2.4; }
+[data-form] .f-kalimat :is(input, select) { display: inline-block; width: auto; max-width: 100%; margin: 0 .25em; vertical-align: middle; }
+[data-langkah][hidden], [data-sukses][hidden] { display: none; }
+[data-form].terkirim > :not([data-sukses]) { display: none; }
