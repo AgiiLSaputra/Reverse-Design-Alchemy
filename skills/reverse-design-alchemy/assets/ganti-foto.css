@@ -1,0 +1,17 @@
+/* Pasangan ganti-foto.js. Letak, ukuran, dan miring tiap bingkai tetap ditulis proyek sesuai referensi. */
+[data-ganti] [data-foto] { cursor: pointer; -webkit-user-select: none; user-select: none; }
+[data-ganti="geser"] [data-foto], [data-ganti="slide"] [data-foto] { cursor: grab; }
+[data-ganti] [data-foto]:focus-visible, .gf-panah:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[data-ganti] [data-rel] { scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+[data-ganti] [data-rel] [data-foto] { scroll-snap-align: start; }
+.gf-panah { position: absolute; top: 50%; translate: 0 -50%; z-index: 20; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, .55); color: #fff; font: 26px/1 sans-serif; font-family: inherit; cursor: pointer; }
+.gf-mundur { left: 8px; }
+.gf-maju { right: 8px; }
+[data-titik] button { width: 10px; height: 10px; margin: 0 4px; padding: 0; border: 0; border-radius: 50%; background: currentColor; opacity: .35; cursor: pointer; }
+[data-titik] button[aria-current="true"] { opacity: 1; }
+/* di komputer panah baru muncul saat disentuh kursor, supaya tampilan diam sama dengan referensi; di ponsel selalu tampak */
+@media (hover: hover) {
+  .gf-panah { opacity: 0; transition: opacity .2s; }
+  [data-ganti]:hover .gf-panah, [data-ganti]:focus-within .gf-panah { opacity: 1; }
+}
