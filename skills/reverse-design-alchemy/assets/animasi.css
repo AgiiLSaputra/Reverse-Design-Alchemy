@@ -1,0 +1,4 @@
+/* Pasangan animasi.js. Hanya elemen yang sedang menunggu giliran yang disembunyikan. */
+[data-anim-tunggu] { opacity: 0; }
+[data-section]:has([data-anim^="samping"], [data-urut^="samping"]) { overflow-x: clip; }
+@media print { [data-anim-tunggu] { opacity: 1; } }
