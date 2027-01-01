@@ -1,4 +1,4 @@
-# reverse-design-alchemy 2.9.0
+# reverse-design-alchemy 1.0.0
 
 Skill untuk membuat tampilan web dari referensi desain (screenshot atau gambar) atau dari brief teks.
 
