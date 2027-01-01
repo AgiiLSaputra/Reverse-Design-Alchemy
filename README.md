@@ -6,7 +6,7 @@ A skill for AI agents: build web interfaces from a **design reference** (screens
 
 > **Same concept as the reference. Content from your project. Not a copy.**
 
-Version 2.9.0 · [MIT](LICENSE) License · [SKILL.md](skills/reverse-design-alchemy/SKILL.md) format
+Version 1.0.0 · [MIT](LICENSE) License · [SKILL.md](skills/reverse-design-alchemy/SKILL.md) format
 
 **Language note:** the skill's instructions, script messages, and file names are written in Indonesian. You can prompt in English and ask your agent to reply in English.
 
