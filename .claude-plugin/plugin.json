@@ -1,0 +1,7 @@
+{
+  "name": "reverse-design-alchemy",
+  "version": "2.9.0",
+  "description": "Rekayasa balik desain dari referensi atau brief menjadi tampilan web",
+  "author": { "name": "AgiiLSaputra" },
+  "license": "MIT"
+}
