@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.tema/
+*.zip
+.DS_Store
+Thumbs.db
