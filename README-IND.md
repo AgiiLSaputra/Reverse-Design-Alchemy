@@ -6,7 +6,7 @@ Skill untuk AI agent: membuat tampilan web dari **referensi desain** (screenshot
 
 > **Konsepnya sama dengan referensi. Isinya dari proyekmu. Bukan jiplakan.**
 
-Versi 2.9.0 · Lisensi [MIT](LICENSE) · Format [SKILL.md](skills/reverse-design-alchemy/SKILL.md)
+Versi 1.0.0 · Lisensi [MIT](LICENSE) · Format [SKILL.md](skills/reverse-design-alchemy/SKILL.md)
 
 ## Apa yang dilakukan
 
