@@ -1,0 +1,12 @@
+{
+  "name": "reverse-design-alchemy",
+  "description": "Skill desain web dari referensi atau brief",
+  "owner": { "name": "AgiiLSaputra" },
+  "plugins": [
+    {
+      "name": "reverse-design-alchemy",
+      "source": "./",
+      "description": "Rekayasa balik desain dari referensi atau brief menjadi tampilan web"
+    }
+  ]
+}
